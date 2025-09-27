@@ -1,4 +1,5 @@
 using UnityEngine;
+using World.View;
 
 
 // class for game start and initialization management

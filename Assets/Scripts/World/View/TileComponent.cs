@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using World.View;
 
 
 public class TileComponent : MonoBehaviour

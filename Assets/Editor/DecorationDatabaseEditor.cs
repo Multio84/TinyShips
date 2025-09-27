@@ -2,6 +2,7 @@ using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 using System.Collections.Generic;
+using World.View;
 
 
 public class DecorationDatabaseEditor : EditorWindow
@@ -95,11 +96,11 @@ public class DecorationDatabaseEditor : EditorWindow
 
         // display the title
         GUILayout.BeginHorizontal();
-        GUILayout.Space(cellSpacing * 3); // Отступ слева
+        GUILayout.Space(cellSpacing * 3); // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
         GUILayout.Label("Decoration", GUILayout.Width(decorationWidth));
-        GUILayout.Space(8); // Отступ слева
+        GUILayout.Space(8); // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
         GUILayout.Label("Prefab", GUILayout.Width(prefabWidth));
-        GUILayout.Space(6); // Отступ слева
+        GUILayout.Space(6); // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
         GUILayout.Label("Type", GUILayout.Width(typeWidth + cellSpacing / 2));
 
         // display the titles of BiomeSpawnChances
