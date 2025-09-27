@@ -206055,7 +206055,7 @@ MonoBehaviour:
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 7185639521939825498}
 --- !u!4 &356368476
 Transform:
   m_ObjectHideFlags: 0
@@ -519556,14 +519556,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 701bccb71baf49748b20f420f078cc7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _mapWidth: 80
-  _mapHeight: 40
-  _noiseScale: 12
-  _octaves: 2
-  _persistance: 0.65
-  _lacunarity: 2
-  _seed: 1
-  _offset: {x: 0, y: 0}
   Grid: {fileID: 957757299}
   _tileSet:
   - _tile: {fileID: 11400000, guid: 15cfbd50976cdc543a2b05abf8e30335, type: 2}

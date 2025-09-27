@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: MapGeneratorSettings
   m_EditorClassIdentifier: 
   Seed: 1
-  Width: 12
-  Height: 8
+  Width: 24
+  Height: 16
   NoiseScale: 12
   Octaves: 2
   Persistence: 0.65

@@ -11,3 +11,4 @@ EditorBuildSettings:
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: b2e2050ced4887d4d8669ea949f34de5,
       type: 2}
+  m_UseUCBPForAssetBundles: 0

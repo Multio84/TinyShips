@@ -14,6 +14,6 @@ namespace World.Model
     [CreateAssetMenu(fileName = "TerrainAltitudeSettings", menuName = "Game/Terrain Altitude Settings")]
     public class MapTerrainAltitudeSettings : ScriptableObject
     {
-        public List<TerrainAltitudeData> Altitudes;
+        [SerializeField] public List<TerrainAltitudeData> Altitudes = new();
     }
 }
