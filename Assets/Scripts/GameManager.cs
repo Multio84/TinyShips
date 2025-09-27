@@ -1,4 +1,6 @@
 using UnityEngine;
+using World.Model;
+using World.Shared;
 using World.View;
 
 
@@ -8,12 +10,16 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance {get; private set;}
 
+    [SerializeField] private MapGeneratorSettings _mapGeneratorSettings;
+    [SerializeField] private MapTerrainAltitudeSettings _mapTerrainAltitudeSettings;
+
     public GameMode GameMode {get; private set;}
     public WorldGenerator WorldGenerator {get; private set;}
     public TerrainDecorator TerrainDecorator {get; private set;}
     public CameraController CameraController {get; private set;}
     public PlayerController PlayerController {get; private set;}
 
+    private IMapGenerator _mapGenerator;
 
     void Awake()
     {
@@ -27,7 +33,7 @@ public class GameManager : MonoBehaviour
         }
 
         InitializeComponents();
-        WorldGenerator.GenerateWorld();
+        WorldGenerator.GenerateWorld(_mapGenerator.GetMapData());
         CameraController.Initialize();  // camera goes after mapGenerator cause it uses field parameters
 
         GameMode.StartGame();
@@ -35,6 +41,8 @@ public class GameManager : MonoBehaviour
 
     void InitializeComponents()
     {
+        _mapGenerator = new RhombMapGenerator(_mapGeneratorSettings, _mapTerrainAltitudeSettings);
+
         GameMode = FindAnyObjectByType<GameMode>();
         if (GameMode is null) {
             Debug.Log("GameMode not found!");

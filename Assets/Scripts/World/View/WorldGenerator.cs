@@ -2,29 +2,13 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using World.Model;
+using World.Shared;
 
 // class for diagonal-shape map generation.
 namespace World.View
 {
     public class WorldGenerator : MonoBehaviour
     {
-        // map
-        [Header("Terrain")]
-        int _mapSize;    // length of a square side (counted in cells), in which resulting rhomb map will be inscribed
-        // max _mapWidth x _mapHeight are 120 x 70
-        public int _mapWidth;   // width length of rhomb map in cells
-        public int _mapHeight;  // height length of rhomb map in cells
-
-        // noise generation
-        [Header("Noise")]
-        float[,] _noiseMap;
-        public float _noiseScale;
-        public int _octaves;     // default ~ 4
-        [Range (0, 1)] public float _persistance;   // default 0.5
-        public float _lacunarity;    // default ~ 2
-        public int _seed;
-        public Vector2 _offset;
-
         // objects
         [Header("Objects")]
         [SerializeField] GameObject Grid;
@@ -45,27 +29,13 @@ namespace World.View
         Dictionary<Vector2Int, TileComponent> _tiles = new Dictionary<Vector2Int, TileComponent>(); // spawned tiles
         public Dictionary<Vector2Int, TileComponent> Tiles { get => _tiles; }
 
+        private Vector2Int _firstCellIndex;
+        private Vector2Int _lastCellIndex;
+
         public void Initialize()
         {
-            _mapSize = _mapWidth + _mapHeight - 1;
-            _gridComponent = Grid.GetComponent <Grid> ();
-            _gridComponent.cellSize = new Vector3 (TileSize, 1, TileSize);
-        }
-
-        private bool IsCellInGrid(int x, int y)
-        {
-            // exclude corner cells to get rhomb-like grid
-            if (x + y < _mapHeight - 1 ||       // left bottom
-                _mapSize + x - y < _mapWidth ||     // left top
-                _mapSize - x + y < _mapWidth ||     // right bottom
-                (_mapSize - 1) * 2 - x - y < _mapHeight - 1)    // right top
-                return false;
-
-            return true;
-        }
-
-        private float[,] GenerateNoiseMap() {
-            return NoiseMap.GenerateNoiseMap(_mapSize, _seed, _noiseScale, _octaves, _persistance, _lacunarity, _offset, IsCellInGrid);
+            _gridComponent = Grid.GetComponent<Grid>();
+            _gridComponent.cellSize = new Vector3(TileSize, 1, TileSize);
         }
 
         private void SetTileSize(GameObject tile)
@@ -109,16 +79,33 @@ namespace World.View
             return tileComponent;
         }
 
-        private void GenerateTerrain()
+        private void GenerateTerrain(IMapData mapData)
         {
-            for (int y = 0; y < _mapSize; y++) {
-                for (int x = 0; x < _mapSize; x++) {
-                    if (IsCellInGrid(x, y)) {
-                        float height = _noiseMap[x, y];
-                        Tiles.Add(new Vector2Int(x, y), SpawnTile(x, y, height));
+            int height = mapData.Cells.GetLength(0);
+            int width = mapData.Cells.GetLength(1);
+            for (int j = 0; j < height; j++) {
+                for (int i = 0; i < width; i++) {
+                    var cell = mapData.Cells[j, i];
+                    if (cell.Type != TerrainType.None) {
+                        Tiles.Add(new Vector2Int(i, j), SpawnTile(i, j, cell.Height));
                     }
                 }
             }
+
+            for (int i = 0; i < width; i++) {
+                if (mapData.Cells[0, i].Type != TerrainType.None) {
+                    _firstCellIndex = new Vector2Int(i, 0);
+                    break;
+                }
+            }
+
+            for (int i = width - 1; i >= 0; i--) {
+                if (mapData.Cells[height - 1, i].Type != TerrainType.None) {
+                    _lastCellIndex = new Vector2Int(i, height - 1);
+                    break;
+                }
+            }
+
             Debug.Log("Terrain created.");
         }
 
@@ -133,36 +120,23 @@ namespace World.View
             return true;
         }
 
-        public void GenerateWorld()
+        public void GenerateWorld(IMapData mapData)
         {
             if (!IsValid()) {
                 return;
             }
-            _noiseMap = GenerateNoiseMap();
-            GenerateTerrain();
-            GameManager.Instance.TerrainDecorator.Decorate(Tiles);
 
+            GenerateTerrain(mapData);
+            GameManager.Instance.TerrainDecorator.Decorate(Tiles);
         }
 
         // get left bottom (minX, minY) and right top (maxX, maxY) corners world positions of rhomb map
         public Vector3[] GetBoundaryCorners()
         {
-            Vector3[] corners = new Vector3[2];
-
-            Vector2Int firstCellIndex = new Vector2Int {
-                x = _mapHeight - 1,
-                y = 0
+            return new[] {
+                Tiles[_firstCellIndex].gameObject.transform.position,
+                Tiles[_lastCellIndex].gameObject.transform.position
             };
-            Vector2Int lastCellIndex = new Vector2Int {
-                x = _mapSize - _mapHeight,
-                y = _mapSize - 1
-            };
-
-            corners[0] = Tiles[firstCellIndex].gameObject.transform.position;
-            corners[1] = Tiles[lastCellIndex].gameObject.transform.position;
-
-            return corners;
         }
-
     }
 }
