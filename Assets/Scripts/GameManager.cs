@@ -1,4 +1,7 @@
 using UnityEngine;
+using World.Model;
+using World.Shared;
+using World.View;
 
 
 // class for game start and initialization management
@@ -7,12 +10,16 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance {get; private set;}
 
+    [SerializeField] private MapGeneratorSettings _mapGeneratorSettings;
+    [SerializeField] private MapTerrainAltitudeSettings _mapTerrainAltitudeSettings;
+
     public GameMode GameMode {get; private set;}
     public WorldGenerator WorldGenerator {get; private set;}
     public TerrainDecorator TerrainDecorator {get; private set;}
     public CameraController CameraController {get; private set;}
     public PlayerController PlayerController {get; private set;}
 
+    private IMapGenerator _mapGenerator;
 
     void Awake()
     {
@@ -26,7 +33,7 @@ public class GameManager : MonoBehaviour
         }
 
         InitializeComponents();
-        WorldGenerator.GenerateWorld();
+        WorldGenerator.GenerateWorld(_mapGenerator.GetMapData());
         CameraController.Initialize();  // camera goes after mapGenerator cause it uses field parameters
 
         GameMode.StartGame();
@@ -34,33 +41,35 @@ public class GameManager : MonoBehaviour
 
     void InitializeComponents()
     {
-        GameMode = FindObjectOfType<GameMode>();
+        _mapGenerator = new RhombMapGenerator(_mapGeneratorSettings, _mapTerrainAltitudeSettings);
+
+        GameMode = FindAnyObjectByType<GameMode>();
         if (GameMode is null) {
             Debug.Log("GameMode not found!");
             return;
         }
 
-        PlayerController = FindObjectOfType<PlayerController>();
+        PlayerController = FindAnyObjectByType<PlayerController>();
         if (PlayerController is null) {
             Debug.Log("PlayerController not found!");
             return;
         }
 
-        WorldGenerator = FindObjectOfType<WorldGenerator>();
+        WorldGenerator = FindAnyObjectByType<WorldGenerator>();
         if (WorldGenerator is null) {
             Debug.Log("MapGenerator not found!");
             return;
         }
         WorldGenerator.Initialize();
 
-        TerrainDecorator = FindObjectOfType<TerrainDecorator>();
+        TerrainDecorator = FindAnyObjectByType<TerrainDecorator>();
         if (TerrainDecorator is null) {
             Debug.Log("TerrainDecorator not found!");
             return;
         }
         
 
-        CameraController = FindObjectOfType<CameraController>();
+        CameraController = FindAnyObjectByType<CameraController>();
         if (CameraController is null) {
             Debug.Log("CameraController not found!");
             return;

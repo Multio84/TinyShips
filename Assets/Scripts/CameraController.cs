@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using World.View;
 
 
 public interface ICameraInputHandler
@@ -32,6 +33,7 @@ public class CameraController : MonoBehaviour, ICameraInputHandler
     Vector3[] _gamefieldLocalCorners;
 
     // zoom & distance
+    [SerializeField] private float _zoomSpeed = 1.0f;
     const int _farClipPlane = 1000;
     const float DefaultZoom = 5f;
     const float MinZoom = 1f;
@@ -50,7 +52,7 @@ public class CameraController : MonoBehaviour, ICameraInputHandler
     void Start()
     {   
         // subcscribe to InputController
-        _inputController = FindObjectOfType<InputController>();
+        _inputController = FindAnyObjectByType<InputController>();
         if (_inputController is not null) {
             _inputController.SubscribeCameraHandler(this);
         }
@@ -197,7 +199,8 @@ public class CameraController : MonoBehaviour, ICameraInputHandler
 
     public void Zoom(InputAction.CallbackContext context)
     {
-        _currentZoom = _mainCamera.orthographicSize + Mathf.RoundToInt(context.ReadValue<float>());
+        float scroll = context.ReadValue<float>();
+        _currentZoom = _mainCamera.orthographicSize + _zoomSpeed * scroll;
         _mainCamera.orthographicSize = Mathf.Clamp(_currentZoom, MinZoom, MaxZoom);
         //Debug.Log($"Changed camera zoom (size) to {_mainCamera.orthographicSize}");
     }

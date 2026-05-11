@@ -206055,7 +206055,7 @@ MonoBehaviour:
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 7185639521939825498}
 --- !u!4 &356368476
 Transform:
   m_ObjectHideFlags: 0
@@ -519556,14 +519556,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 701bccb71baf49748b20f420f078cc7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _mapWidth: 50
-  _mapHeight: 30
-  _noiseScale: 12
-  _octaves: 2
-  _persistance: 0.65
-  _lacunarity: 2
-  _seed: 1
-  _offset: {x: 0, y: 0}
   Grid: {fileID: 957757299}
   _tileSet:
   - _tile: {fileID: 11400000, guid: 15cfbd50976cdc543a2b05abf8e30335, type: 2}
@@ -649128,6 +649120,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6966204f89f5c3c42a26ec94cb979146, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _mapGeneratorSettings: {fileID: 11400000, guid: a83c1fbdb0a13d34290a09cfcf84a18c,
+    type: 2}
+  _mapTerrainAltitudeSettings: {fileID: 11400000, guid: 27d0d3a1a47a51d4b9ffab377d4f7fcf,
+    type: 2}
 --- !u!4 &955878115
 Transform:
   m_ObjectHideFlags: 0
@@ -1407833,7 +1407829,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38059d3ada144214babb9d0d44bdfa69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _inputController: {fileID: 356368474}
   _cameraRoot: {fileID: 1357276202}
   _cameraHolder: {fileID: 7185639520914473832}
   _cameraObject: {fileID: 7185639521939825492}
@@ -1407928,7 +1407923,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
-  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 1}
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
