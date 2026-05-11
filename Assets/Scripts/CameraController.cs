@@ -15,7 +15,7 @@ public interface ICameraInputHandler
 
 public class CameraController : MonoBehaviour, ICameraInputHandler
 {
-    InputController _inputController;
+    [SerializeField] InputController _inputController;
     WorldGenerator _mapGenerator;
     Coroutine _currentMoveCoroutine;
 
@@ -60,6 +60,13 @@ public class CameraController : MonoBehaviour, ICameraInputHandler
         }
 
         Initialize();
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        { 
+        }
     }
 
     public void Initialize()
